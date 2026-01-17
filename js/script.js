@@ -1,55 +1,56 @@
-// let user=[
-//     {
-//         'name':'ws',
-//         'email':'ws@gmail.com'
-//     },
-//      {
-//         'name':'os',
-//         'email':'os@gmail.com'
-//     }
-// ]
-// localStorage.setItem("name",JSON.stringify(user))
-
-// console.log(JSON.parse(localStorage.getItem("name")));
-
 let form = document.querySelector("form");
 let main = document.querySelector(".main");
 let cAll = document.querySelector("#cAll");
 
+let editIndex = null; // Track which item is being edited
 
 form.addEventListener("submit", (event) => {
   let name = event.target.uname.value;
   let email = event.target.email.value;
   let phone = event.target.phone.value;
 
-  let checkStatus = 0;
-
   let userData = JSON.parse(localStorage.getItem("userDetails")) ?? [];
-  for (let v of userData) {
-    if (v.email == email || v.phone == phone) {
-      checkStatus = 1;
-      break;
-    }
-  }
-  if (checkStatus == 1) {
-    alert("Email or phone number is alredy exist");
-    event.target.reset();
-    
-  } else {
-    userData.push({
+
+  // If editing an existing item
+  if (editIndex !== null) {
+    userData[editIndex] = {
       name: name,
       email: email,
       phone: phone,
-    });
-    
+    };
     localStorage.setItem("userDetails", JSON.stringify(userData));
+    editIndex = null; // Reset edit mode
     event.target.reset();
+    alert("Item updated successfully!");
+  } else {
+    // Adding new item
+    let checkStatus = 0;
+    for (let v of userData) {
+      if (v.email == email || v.phone == phone) {
+        checkStatus = 1;
+        break;
+      }
+    }
+    if (checkStatus == 1) {
+      alert("Email or phone number is already exist");
+      event.target.reset();
+    } else {
+      userData.push({
+        name: name,
+        email: email,
+        phone: phone,
+      });
+
+      localStorage.setItem("userDetails", JSON.stringify(userData));
+      event.target.reset();
+    }
   }
   displayData();
-  //   console.log(userData);
-  //   console.log(name, email, phone);
+
   event.preventDefault();
 });
+
+
 
 let displayData = () => {
   let userData = JSON.parse(localStorage.getItem("userDetails")) ?? [];
@@ -57,7 +58,8 @@ let displayData = () => {
   userData.forEach((element, i) => {
     finalData += `<div class="items">
         <span onclick='removeData(${i})'>&times;</span>
-        
+        <button onclick="editData(${i})">✎</button>
+
         <h5>Name</h5>
         <div>${element.name}</div>
 
@@ -79,9 +81,26 @@ let removeData = (index) => {
   displayData();
 };
 
+let editData = (index) => {
+  let userData = JSON.parse(localStorage.getItem("userDetails")) ?? [];
+  let item = userData[index];
+  
+  form.uname.value = item.name;
+  form.email.value = item.email;
+  form.phone.value = item.phone;
+  
+  editIndex = index;
 
-cAll.addEventListener("click", () => {  
-  localStorage.clear("userDarails");
+  form.uname.focus();
+};
+
+
+
+
+cAll.addEventListener("click", () => {
+  localStorage.clear("userDetails");
+  editIndex = null; // Reset edit mode
+  form.reset();
   displayData();
 });
 displayData();
