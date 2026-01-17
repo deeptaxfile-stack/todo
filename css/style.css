@@ -1,0 +1,181 @@
+/* * {
+  margin: 0px;
+  padding: 0px;
+  font-family: sans-serif;
+}
+form {
+  width: 400px;
+  margin: auto;
+  box-shadow: 0px 0px 2px #ccc;
+  padding: 10px;
+}
+form h2 {
+  padding: 20px;
+}
+form label {
+  display: block;
+  font-size: 16px;
+}
+form input {
+  width: 100%;
+  height: 30px;
+  margin-bottom: 10px;
+}
+form button {
+  padding: 10px 25px;
+  background-color: aqua;
+  color: black;
+  border: none;
+  cursor: pointer;
+}
+.main {
+  width: 1320px;
+  display: flex;
+  flex-wrap: wrap;
+  margin: auto;
+}
+.items {
+  flex-basis: 20%;
+  margin: 1%;
+  box-shadow: 0px 0px 10px 2px #ccc;
+  padding: 1%;
+  position: relative;
+}
+.items span {
+  font-size: 30px;
+  cursor: pointer;
+  position: absolute;
+  right: 0px;
+  top: 0px;
+}
+.items h5 {
+  margin-top: 10px;
+}
+
+button{
+    display: flex;
+    margin: auto;
+} */
+
+* {
+  margin: 0px;
+  padding: 0px;
+  font-family: sans-serif;
+}
+
+/* FORM */
+form {
+  width: 400px;
+  margin: auto;
+  box-shadow: 0px 0px 2px #ccc;
+  padding: 10px;
+
+  /* animation */
+  animation: formFade 0.6s ease;
+}
+
+/* Form load animation */
+@keyframes formFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+form h2 {
+  padding: 20px;
+}
+
+/* LABEL */
+form label {
+  display: block;
+  font-size: 16px;
+}
+
+/* INPUT */
+form input {
+  width: 100%;
+  height: 30px;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+/* input focus animation */
+form input:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* BUTTON */
+form button {
+  padding: 10px 25px;
+  background-color: aqua;
+  color: black;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* button hover animation */
+form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* MAIN */
+.main {
+  width: 1320px;
+  display: flex;
+  flex-wrap: wrap;
+  margin: auto;
+}
+
+/* ITEMS */
+.items {
+  flex-basis: 20%;
+  margin: 1%;
+  box-shadow: 0px 0px 10px 2px #ccc;
+  padding: 1%;
+  position: relative;
+  transition: 0.3s;
+}
+
+/* card hover animation */
+.items:hover {
+  transform: scale(1.03);
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* DELETE ICON */
+.items span {
+  font-size: 30px;
+  cursor: pointer;
+  position: absolute;
+  right: 0px;
+  top: 0px;
+  transition: 0.3s;
+}
+
+/* delete hover animation */
+.items span:hover {
+  transform: rotate(90deg) scale(1.2);
+}
+
+/* TEXT */
+.items h5 {
+  margin-top: 10px;
+}
+
+/* CENTER BUTTON */
+button {
+  display: flex;
+  margin: auto;
+}
+
+
+
+
